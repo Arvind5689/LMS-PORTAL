@@ -1,0 +1,226 @@
+/* Color Palette Custom Properties */
+:root {
+  --primary-brown: #613112;
+  --primary-brown-hover: #753d18;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --navbar-bg: #ffffff;
+  --transition-speed: 0.3s;
+  --shadow-sm: 0 2px 8px rgba(97, 49, 18, 0.08);
+}
+
+/* Reset / Box Sizing for Safety */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Header Base Styling */
+.ashram-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--navbar-bg);
+  padding: 0.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Brand Setup */
+.ashram-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ashram-brand__logo-container {
+  width: 45px;
+  height: 45px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid var(--primary-brown);
+}
+
+.ashram-brand__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ashram-brand__text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ashram-brand__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.ashram-brand__subtitle {
+  font-size: 0.8rem;
+  color: var(--primary-brown);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation Menu Links */
+.ashram-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.ashram-nav-link {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color var(--transition-speed) ease;
+}
+
+/* Active & Hover Border Effect under links */
+.ashram-nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--primary-brown);
+  transition: width var(--transition-speed) ease;
+}
+
+.ashram-nav-link:hover::after,
+.ashram-nav-link.active::after {
+  width: 100%;
+}
+
+.ashram-nav-link:hover,
+.ashram-nav-link.active {
+  color: var(--primary-brown);
+}
+
+/* Logout Button Action Styling */
+.ashram-nav-btn {
+  text-decoration: none;
+  background-color: var(--primary-brown);
+  color: #ffffff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color var(--transition-speed) ease, transform 0.2s ease;
+}
+
+.ashram-nav-btn:hover {
+  background-color: var(--primary-brown-hover);
+  transform: translateY(-1px);
+}
+
+/* Hamburger Trigger Menu Icons */
+.ashram-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.burger-line {
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--text-dark);
+  border-radius: 2px;
+  transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive Media Queries (Mobile & Tablet Layout) */
+@media screen and (max-width: 968px) {
+  .ashram-navbar {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .ashram-hamburger {
+    display: flex;
+  }
+
+  /* Hamburger transform animation to 'X' */
+  .ashram-hamburger.open .burger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+    background-color: var(--primary-brown);
+  }
+
+  .ashram-hamburger.open .burger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .ashram-hamburger.open .burger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+    background-color: var(--primary-brown);
+  }
+
+  /* Slide down responsive panel */
+  .ashram-nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--navbar-bg);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.3s ease, 
+                transform 0.3s ease;
+    pointer-events: none;
+  }
+
+  .ashram-nav-links.mobile-open {
+    max-height: 450px; /* Menu bounds maximum layout size */
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .ashram-nav-link {
+    width: 100%;
+    padding: 1rem 2rem;
+    border-left: 3px solid transparent;
+  }
+
+  .ashram-nav-link::after {
+    display: none; /* Strip standard bottom indicator line on mobile menu */
+  }
+
+  .ashram-nav-link:hover,
+  .ashram-nav-link.active {
+    background-color: rgba(97, 49, 18, 0.04);
+    border-left: 4px solid var(--primary-brown);
+  }
+
+  .ashram-nav-btn {
+    margin: 1rem 2rem 0.5rem 2rem;
+    text-align: center;
+  }
+}

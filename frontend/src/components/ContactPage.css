@@ -1,0 +1,211 @@
+/* Color Scheme Variables Customization */
+:root {
+  --primary-brown: #613112;
+  --primary-brown-hover: #753d18;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --navbar-bg: #ffffff;
+  --transition-speed: 0.3s;
+  
+  /* Background structural palettes */
+  --bg-light: #f8fafc;
+  --border-color: #e2e8f0;
+  --max-width: 1140px;
+}
+
+/* Base structural wrapper */
+.contact-container {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  line-height: 1.6;
+}
+
+/* Contact Header styling */
+.contact-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.contact-header h1 {
+  font-size: 2.5rem;
+  color: var(--primary-brown);
+  margin-bottom: 0.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.contact-header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* Layout Wrapper grid split */
+.contact-wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr; /* Stacks vertically on smaller viewport screens */
+  gap: 3rem;
+  background-color: var(--navbar-bg);
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+/* Information Side Block */
+.contact-info-panel {
+  padding: 2.5rem;
+  background-color: #fbf7f4; /* A light warm tint derived from your primary brown */
+  border-bottom: 1px solid var(--border-color);
+}
+
+.contact-info-panel h2 {
+  font-size: 1.75rem;
+  color: var(--primary-brown);
+  margin-bottom: 1rem;
+}
+
+.panel-desc {
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+.info-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.info-icon {
+  font-size: 1.5rem;
+  background-color: var(--navbar-bg);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--border-color);
+  line-height: 1;
+}
+
+.info-item h3 {
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin: 0 0 0.25rem 0;
+  font-weight: 600;
+}
+
+.info-item p {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Form Entry Block */
+.contact-form-panel {
+  padding: 2.5rem;
+}
+
+.contact-form-panel h2 {
+  font-size: 1.75rem;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: inherit;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-brown);
+  box-shadow: 0 0 0 3px rgba(97, 49, 18, 0.1);
+  background-color: var(--navbar-bg);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+/* Form CTA Submission Button */
+.submit-btn {
+  align-self: flex-start;
+  background-color: var(--primary-brown);
+  color: var(--navbar-bg);
+  border: none;
+  padding: 0.85rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color var(--transition-speed) ease, transform 0.1s ease;
+  box-shadow: 0 2px 4px rgba(97, 49, 18, 0.15);
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-brown-hover);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* --- Media Queries for Device Responsiveness --- */
+
+/* Tablets and Upwards (min-width: 768px) */
+@media (min-width: 768px) {
+  .contact-container {
+    padding: 4rem 2rem;
+  }
+  
+  .contact-wrapper {
+    grid-template-columns: 4fr 5fr; /* Splits smoothly into a clean double-column split layout */
+    border-bottom: none;
+  }
+
+  .contact-info-panel {
+    border-bottom: none;
+    border-right: 1px solid var(--border-color);
+    padding: 3.5rem;
+  }
+
+  .contact-form-panel {
+    padding: 3.5rem;
+  }
+}

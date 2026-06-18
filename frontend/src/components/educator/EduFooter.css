@@ -1,0 +1,86 @@
+:root {
+  --primary-brown: #613112;
+  --primary-brown-hover: #753d18;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --navbar-bg: #ffffff;
+  --transition-speed: 0.3s;
+  
+  /* Additional structural variables matching your palette */
+  --footer-border: #e2e8f0; 
+}
+
+.admin-footer {
+  background-color: var(--navbar-bg);
+  color: var(--text-dark);
+  padding: 40px 20px 20px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-top: 1px solid var(--footer-border);
+}
+
+.admin-footer__header {
+  max-width: 1200px;
+  margin: 0 auto 25px auto;
+  text-align: left;
+}
+
+.admin-footer__title {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--primary-brown);
+  font-weight: 600;
+}
+
+.admin-footer__description {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 800px;
+}
+
+.admin-footer__divider {
+  border: 0;
+  border-top: 1px solid var(--footer-border);
+  max-width: 1200px;
+  margin: 0 auto 30px auto;
+}
+
+.admin-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto 40px auto;
+}
+
+.admin-footer__section h4 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.admin-footer__section a {
+  display: block;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  transition: color var(--transition-speed) ease-in-out;
+}
+
+.admin-footer__section a:hover {
+  color: var(--primary-brown-hover);
+}
+
+.admin-footer__bottom {
+  border-top: 1px solid var(--footer-border);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

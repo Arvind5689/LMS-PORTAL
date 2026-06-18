@@ -1,0 +1,343 @@
+:root {
+  --primary-brown: #613112;
+  --primary-brown-hover: #753d18;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --navbar-bg: #ffffff;
+  --transition-speed: 0.3s;
+
+  /* glass tokens */
+  --glass-bg: rgba(255, 255, 255, 0.14);
+  --glass-bg-strong: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 8px 32px rgba(31, 23, 12, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Layout ---------- */
+.login-container {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+
+  /* warm brown gradient backdrop the glass floats on */
+  background:
+    radial-gradient(900px 600px at 15% 20%, rgba(117, 61, 24, 0.55), transparent 60%),
+    radial-gradient(800px 600px at 85% 80%, rgba(97, 49, 18, 0.65), transparent 60%),
+    linear-gradient(135deg, #3a1d0a 0%, #613112 45%, #8a4f23 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* floating soft orbs for depth */
+.login-container::before,
+.login-container::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+}
+.login-container::before {
+  width: 380px;
+  height: 380px;
+  background: rgba(247, 197, 142, 0.35);
+  top: -90px;
+  left: -60px;
+}
+.login-container::after {
+  width: 420px;
+  height: 420px;
+  background: rgba(117, 61, 24, 0.5);
+  bottom: -120px;
+  right: -80px;
+}
+
+/* ---------- Left / branding ---------- */
+.login-left {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.brand-overlay {
+  max-width: 460px;
+  color: #fdf6ee;
+}
+
+.brand-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.brand-overlay h1 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.brand-overlay h2 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  opacity: 0.85;
+  margin: 0 0 22px;
+  letter-spacing: 0.02em;
+}
+
+.brand-overlay p {
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.82;
+  margin: 0;
+}
+
+/* ---------- Right / glass form ---------- */
+.login-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.login-form-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 34px;
+  border-radius: 24px;
+
+  /* the glassmorphism */
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+/* ---------- Tabs ---------- */
+.login-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 26px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-border);
+}
+
+.tab-btn {
+  flex: 1;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 10px 0;
+  border-radius: 10px;
+  transition: background var(--transition-speed) ease,
+    color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.tab-btn.active {
+  background: #fff;
+  color: var(--primary-brown);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Headings ---------- */
+.login-form-card h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.form-subtitle {
+  margin: 0 0 24px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.5;
+}
+
+/* ---------- Fields ---------- */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 15px;
+  font-size: 0.95rem;
+  color: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.1);
+  transition: border-color var(--transition-speed) ease,
+    background var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.form-group input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+/* autofill stays readable on glass */
+.form-group input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* password show/hide */
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-wrap input {
+  padding-right: 64px;
+}
+.toggle-pw {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+  opacity: 0.85;
+}
+.toggle-pw:hover {
+  background: rgba(255, 255, 255, 0.15);
+  opacity: 1;
+}
+
+/* ---------- Forgot password ---------- */
+.forgot-password-container {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px 0 22px;
+}
+.forgot-password-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fde3c4;
+  text-decoration: none;
+}
+.forgot-password-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Submit ---------- */
+.login-btn {
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--primary-brown);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 22px rgba(58, 29, 10, 0.45);
+  transition: background var(--transition-speed) ease,
+    transform var(--transition-speed) ease;
+}
+.login-btn:hover:not(:disabled) {
+  background: var(--primary-brown-hover);
+  transform: translateY(-2px);
+}
+.login-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.login-btn:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---------- Register line ---------- */
+.register-text {
+  text-align: center;
+  margin: 20px 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+.register-text a {
+  color: #fde3c4;
+  font-weight: 600;
+  text-decoration: none;
+}
+.register-text a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+  .login-left {
+    padding: 40px 32px 8px;
+    text-align: center;
+  }
+  .login-left .brand-overlay {
+    margin: 0 auto;
+  }
+  .login-right {
+    padding: 24px 20px 48px;
+  }
+}
+
+/* graceful fallback if backdrop-filter unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .login-form-card {
+    background: rgba(58, 29, 10, 0.85);
+  }
+}

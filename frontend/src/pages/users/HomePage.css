@@ -1,0 +1,80 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.home {
+  text-align: center;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: #1e293b;
+  color: white;
+}
+
+.navbar a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+/* Hero */
+.hero {
+  padding: 80px 20px;
+  background: linear-gradient(to right, #3b82f6, #06b6d4);
+  color: white;
+}
+
+.btn-primary {
+  padding: 10px 20px;
+  border: none;
+  background: white;
+  color: #3b82f6;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Features */
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+}
+
+.card {
+  background: #f1f5f9;
+  padding: 20px;
+  border-radius: 10px;
+  width: 250px;
+}
+
+/* Courses */
+.courses {
+  padding: 40px;
+}
+
+.course-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.course-card {
+  background: #e2e8f0;
+  padding: 20px;
+  border-radius: 10px;
+  width: 200px;
+}
+
+/* Footer */
+.footer {
+  background: #1e293b;
+  color: white;
+  padding: 15px;
+  margin-top: 20px;
+}

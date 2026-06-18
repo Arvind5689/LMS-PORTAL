@@ -1,0 +1,700 @@
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root{
+  --primary-brown: #613112;
+  --primary-brown-hover: #753d18;
+
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+
+  --navbar-bg: #ffffff;
+  --transition-speed: 0.3s;
+
+  --bg-light: #f8f5f2;
+  --white: #ffffff;
+
+  --border-color: #e2e8f0;
+
+  --shadow-light: 0 4px 14px rgba(0,0,0,0.08);
+  --shadow-hover: 0 12px 30px rgba(97,49,18,0.18);
+
+  --radius: 22px;
+
+  --container-width: 1280px;
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:var(--bg-light);
+  color:var(--text-dark);
+  overflow-x:hidden;
+}
+
+a{
+  text-decoration:none;
+}
+
+button,
+input,
+select{
+  font-family:inherit;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.courses-page{
+  width:100%;
+  min-height:100vh;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.courses-container{
+  width:100%;
+  max-width:var(--container-width);
+
+  margin:auto;
+
+  padding:0 20px;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.courses-loading{
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  gap:20px;
+
+  background:linear-gradient(135deg,#fff,#f7efe8);
+}
+
+.spinner{
+  width:60px;
+  height:60px;
+
+  border:5px solid #e2e8f0;
+  border-top:5px solid var(--primary-brown);
+
+  border-radius:50%;
+
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  100%{
+    transform:rotate(360deg);
+  }
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.courses-hero{
+  position:relative;
+
+  padding:120px 0 100px;
+
+  background:
+  linear-gradient(rgba(20,20,20,0.55), rgba(20,20,20,0.65)),
+  url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80');
+
+  background-size:cover;
+  background-position:center;
+
+  color:white;
+
+  overflow:hidden;
+}
+
+.hero-content{
+  max-width:850px;
+
+  margin:auto;
+
+  text-align:center;
+}
+
+.hero-content h1{
+  font-size:4rem;
+  font-weight:700;
+
+  line-height:1.2;
+
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  font-size:1.1rem;
+
+  line-height:1.8;
+
+  color:#f1f5f9;
+
+  margin-bottom:45px;
+}
+
+/* =========================
+   HERO STATS
+========================= */
+
+.hero-stats{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  gap:22px;
+
+  flex-wrap:wrap;
+}
+
+.stat{
+  background:rgba(255,255,255,0.12);
+
+  border:1px solid rgba(255,255,255,0.2);
+
+  backdrop-filter:blur(10px);
+
+  padding:24px 30px;
+
+  border-radius:22px;
+
+  min-width:190px;
+
+  transition:var(--transition-speed);
+
+  text-align:center;
+}
+
+.stat:hover{
+  transform:translateY(-6px);
+
+  background:rgba(255,255,255,0.18);
+}
+
+.stat-number{
+  display:block;
+
+  font-size:2rem;
+  font-weight:700;
+
+  margin-bottom:6px;
+}
+
+/* =========================
+   FILTERS SECTION
+========================= */
+
+.filters-section{
+  width:100%;
+
+  margin-top:-45px;
+
+  position:relative;
+  z-index:50;
+}
+
+.filters{
+  width:100%;
+
+  background:var(--white);
+
+  padding:24px;
+
+  border-radius:28px;
+
+  box-shadow:var(--shadow-light);
+
+  display:grid;
+  grid-template-columns:2fr 1fr;
+
+  gap:18px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.search-input,
+.category-select{
+  width:100%;
+
+  height:58px;
+
+  border:1px solid var(--border-color);
+
+  border-radius:16px;
+
+  padding:0 18px;
+
+  font-size:1rem;
+
+  outline:none;
+
+  transition:var(--transition-speed);
+
+  background:white;
+}
+
+.search-input:focus,
+.category-select:focus{
+  border-color:var(--primary-brown);
+
+  box-shadow:0 0 0 4px rgba(97,49,18,0.12);
+}
+
+/* =========================
+   CATEGORY PILLS
+========================= */
+
+.categories-section{
+  margin:40px 0 25px;
+}
+
+.categories-pills-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  gap:14px;
+
+  flex-wrap:wrap;
+}
+
+.category-pill{
+  border:none;
+
+  background:white;
+
+  border:1px solid #e2e8f0;
+
+  padding:14px 22px;
+
+  border-radius:999px;
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:10px;
+
+  font-weight:600;
+
+  color:var(--text-dark);
+
+  transition:var(--transition-speed);
+}
+
+.category-pill:hover{
+  transform:translateY(-3px);
+
+  box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+.category-pill.active{
+  background:var(--primary-brown);
+
+  color:white;
+
+  border-color:var(--primary-brown);
+}
+
+/* =========================
+   COURSES GRID SECTION
+========================= */
+
+.courses-grid-section{
+  padding:20px 0 90px;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.courses-grid{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(330px,1fr));
+
+  gap:30px;
+}
+
+/* =========================
+   COURSE CARD
+========================= */
+
+.course-card{
+  background:white;
+
+  border-radius:26px;
+
+  overflow:hidden;
+
+  box-shadow:var(--shadow-light);
+
+  transition:var(--transition-speed);
+
+  position:relative;
+}
+
+.course-card:hover{
+  transform:translateY(-10px);
+
+  box-shadow:var(--shadow-hover);
+}
+
+/* =========================
+   COURSE IMAGE
+========================= */
+
+.course-thumbnail{
+  position:relative;
+
+  height:230px;
+
+  overflow:hidden;
+}
+
+.course-thumbnail img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  transition:0.5s;
+}
+
+.course-card:hover .course-thumbnail img{
+  transform:scale(1.08);
+}
+
+/* =========================
+   COURSE LEVEL
+========================= */
+
+.course-level{
+  position:absolute;
+
+  top:16px;
+  right:16px;
+
+  background:var(--primary-brown);
+
+  color:white;
+
+  padding:8px 16px;
+
+  border-radius:999px;
+
+  font-size:0.8rem;
+  font-weight:600;
+}
+
+/* =========================
+   COURSE INFO
+========================= */
+
+.course-info{
+  padding:25px;
+}
+
+.course-title{
+  font-size:1.25rem;
+
+  line-height:1.6;
+
+  margin-bottom:18px;
+
+  color:var(--text-dark);
+
+  min-height:70px;
+}
+
+/* =========================
+   META
+========================= */
+
+.course-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  gap:12px;
+
+  margin-bottom:16px;
+
+  flex-wrap:wrap;
+}
+
+.instructor{
+  color:var(--text-muted);
+
+  font-size:0.95rem;
+
+  display:flex;
+  align-items:center;
+
+  gap:8px;
+}
+
+.rating{
+  font-weight:600;
+
+  color:#f59e0b;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.course-stats{
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  color:var(--text-muted);
+
+  margin-bottom:22px;
+
+  font-size:0.95rem;
+
+  flex-wrap:wrap;
+}
+
+/* =========================
+   PRICE
+========================= */
+
+.course-price{
+  padding-top:18px;
+
+  border-top:1px solid #f1f5f9;
+
+  margin-bottom:22px;
+}
+
+.current-price{
+  color:var(--primary-brown);
+
+  font-size:1.5rem;
+
+  font-weight:700;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.course-actions{
+  display:flex;
+
+  gap:14px;
+}
+
+/* DETAILS BUTTON */
+
+.details-btn{
+  flex:1;
+
+  background:#f8f5f2;
+
+  color:var(--primary-brown);
+
+  border:1px solid var(--primary-brown);
+
+  padding:13px 18px;
+
+  border-radius:14px;
+
+  text-align:center;
+
+  font-weight:600;
+
+  transition:var(--transition-speed);
+}
+
+.details-btn:hover{
+  background:var(--primary-brown);
+
+  color:white;
+}
+
+/* ENROLL BUTTON */
+
+.enroll-btn{
+  flex:1;
+
+  border:none;
+
+  background:var(--primary-brown);
+
+  color:white;
+
+  padding:13px 18px;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  font-weight:600;
+
+  transition:var(--transition-speed);
+
+  box-shadow:0 10px 20px rgba(97,49,18,0.18);
+}
+
+.enroll-btn:hover{
+  background:var(--primary-brown-hover);
+
+  transform:translateY(-3px);
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.no-courses{
+  background:white;
+
+  border-radius:24px;
+
+  padding:80px 20px;
+
+  text-align:center;
+
+  box-shadow:var(--shadow-light);
+}
+
+.no-courses h3{
+  font-size:2rem;
+
+  margin-bottom:12px;
+}
+
+.no-courses p{
+  color:var(--text-muted);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1100px){
+
+  .hero-content h1{
+    font-size:3.2rem;
+  }
+
+  .courses-grid{
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+  }
+}
+
+@media(max-width:992px){
+
+  .filters{
+    grid-template-columns:1fr;
+  }
+
+  .hero-content h1{
+    font-size:2.8rem;
+  }
+}
+
+@media(max-width:768px){
+
+  .courses-hero{
+    padding:100px 0 80px;
+  }
+
+  .hero-content h1{
+    font-size:2.3rem;
+  }
+
+  .hero-content p{
+    font-size:1rem;
+  }
+
+  .hero-stats{
+    flex-direction:column;
+  }
+
+  .stat{
+    width:100%;
+    max-width:320px;
+  }
+
+  .courses-grid{
+    grid-template-columns:1fr;
+  }
+
+  .course-title{
+    min-height:auto;
+  }
+}
+
+@media(max-width:480px){
+
+  .courses-container{
+    padding:0 14px;
+  }
+
+  .hero-content h1{
+    font-size:1.9rem;
+  }
+
+  .filters{
+    padding:18px;
+  }
+
+  .search-input,
+  .category-select{
+    height:52px;
+
+    font-size:0.92rem;
+  }
+
+  .course-info{
+    padding:20px;
+  }
+
+  .course-actions{
+    flex-direction:column;
+  }
+
+  .category-pill{
+    width:100%;
+  }
+}

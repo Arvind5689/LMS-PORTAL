@@ -1,0 +1,60 @@
+:root {
+  --primary-brown: #613112;
+  --primary-brown-hover: #753d18;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --navbar-bg: #ffffff;
+  --transition-speed: 0.3s;
+}
+
+.testimonials {
+  padding: 80px 20px;
+  background-color: #f9f7f5; /* Very light warm background to match brown theme */
+}
+
+.testimonials-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--text-dark);
+  margin-bottom: 50px;
+}
+
+.testimonials-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: var(--navbar-bg);
+  padding: 30px;
+  border-radius: 12px;
+  border-top: 4px solid var(--primary-brown);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform var(--transition-speed);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+}
+
+.testimonial-card h3 {
+  color: var(--text-dark);
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.review {
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  min-height: 60px; /* Keeps cards aligned */
+}
+
+.rating {
+  color: #f59e0b; /* Golden yellow for stars */
+  font-size: 1.1rem;
+}
